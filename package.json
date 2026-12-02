@@ -1,6 +1,6 @@
 {
   "name": "pushello",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": false,
   "description": "Pushello CLI — push notification projects and Firebase credentials from the terminal",
   "license": "Apache-2.0",
