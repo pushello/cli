@@ -1,0 +1,65 @@
+{
+  "name": "pushello",
+  "version": "1.0.0",
+  "private": false,
+  "description": "Pushello CLI — push notification projects and Firebase credentials from the terminal",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/pushello/cli.git"
+  },
+  "homepage": "https://www.pushello.com/developers/",
+  "author": "Pushello",
+  "type": "module",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.js",
+  "bin": {
+    "pushello": "bin/pushello.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "build": "node scripts/build.js",
+    "coverage": "vitest run --coverage",
+    "develop": "node index.js",
+    "prepublishOnly": "npm run build",
+    "publish:npm": "npm publish --access public",
+    "publish:repo": "node scripts/publishCli.mjs",
+    "test": "vitest run",
+    "test:smoke": "node scripts/build.js && node --check dist/index.js && node dist/index.js --version"
+  },
+  "files": [
+    "bin",
+    "dist"
+  ],
+  "keywords": [
+    "push-notifications",
+    "push",
+    "notifications",
+    "apns",
+    "fcm",
+    "wns",
+    "web-push",
+    "cli"
+  ],
+  "dependencies": {
+    "commander": "8.3.0",
+    "fs-extra": "10.1.0",
+    "node-localstorage": "2.2.1"
+  },
+  "devDependencies": {
+    "@monorepool/agentfirst": "0.0.0",
+    "@monorepool/root": "0.0.0",
+    "@monorepool/shared": "0.0.0",
+    "@pushello/client": "0.0.0",
+    "esbuild": "0.25.4",
+    "vitest": "catalog:"
+  }
+}
